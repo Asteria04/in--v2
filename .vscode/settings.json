@@ -1,0 +1,4 @@
+{
+    // Python 3.11 - w nim są zainstalowane wszystkie biblioteki projektu (requirements.txt)
+    "python.defaultInterpreterPath": "C:/Users/nikol/AppData/Local/Programs/Python/Python311/python.exe"
+}

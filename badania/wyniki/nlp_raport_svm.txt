@@ -1,0 +1,16 @@
+                     precision    recall  f1-score   support
+
+   Artykuły biurowe       0.71      0.65      0.68        55
+Materiały budowlane       0.64      0.42      0.51        55
+             Paliwo       0.90      0.67      0.77        55
+ Sprzęt komputerowy       0.76      0.67      0.71        55
+          Szkolenia       0.78      0.98      0.87        55
+    Telekomunikacja       0.67      0.91      0.77        55
+          Usługi IT       0.64      0.75      0.69        55
+Usługi transportowe       0.94      0.82      0.87        55
+   Środki czystości       0.88      0.96      0.92        55
+   Żywność i napoje       0.74      0.76      0.75        55
+
+           accuracy                           0.76       550
+          macro avg       0.76      0.76      0.75       550
+       weighted avg       0.76      0.76      0.75       550

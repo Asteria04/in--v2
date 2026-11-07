@@ -1,0 +1,114 @@
+C:\Users\nikol\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\ao\nn\quantized\dynamic\modules\rnn.py:162: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\quantized\Quantizer.cpp:116.)
+  w_ih = torch.quantize_per_tensor(
+C:\Users\nikol\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+INFO: Could not find files for the given pattern(s).
+C:\Users\nikol\AppData\Local\Programs\Python\Python311\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\nikol\.paddlex\official_models\PP-OCRv6_medium_det`.[0m
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\nikol\.paddlex\official_models\PP-OCRv6_medium_rec`.[0m
+tesseract  dobra    faktura_0001  CER=0.005  czas=0.8s
+tesseract  dobra    faktura_0002  CER=0.241  czas=0.6s
+tesseract  dobra    faktura_0003  CER=0.083  czas=0.6s
+tesseract  dobra    faktura_0004  CER=0.407  czas=0.8s
+tesseract  dobra    faktura_0005  CER=0.055  czas=0.8s
+tesseract  dobra    faktura_0006  CER=0.431  czas=0.6s
+tesseract  dobra    faktura_0007  CER=0.479  czas=0.7s
+tesseract  dobra    faktura_0008  CER=0.275  czas=0.7s
+tesseract  dobra    faktura_0009  CER=0.003  czas=0.7s
+tesseract  dobra    faktura_0010  CER=0.068  czas=0.7s
+tesseract  srednia  faktura_0001  CER=0.058  czas=1.3s
+tesseract  srednia  faktura_0002  CER=0.249  czas=1.2s
+tesseract  srednia  faktura_0003  CER=0.221  czas=1.3s
+tesseract  srednia  faktura_0004  CER=0.429  czas=2.0s
+tesseract  srednia  faktura_0005  CER=0.029  czas=2.8s
+tesseract  srednia  faktura_0006  CER=0.395  czas=2.6s
+tesseract  srednia  faktura_0007  CER=0.454  czas=3.0s
+tesseract  srednia  faktura_0008  CER=0.259  czas=2.4s
+tesseract  srednia  faktura_0009  CER=0.047  czas=2.4s
+tesseract  srednia  faktura_0010  CER=0.068  czas=2.2s
+tesseract  zla      faktura_0001  CER=1.447  czas=7.9s
+tesseract  zla      faktura_0002  CER=1.518  czas=7.1s
+tesseract  zla      faktura_0003  CER=1.213  czas=8.1s
+tesseract  zla      faktura_0004  CER=1.001  czas=7.9s
+tesseract  zla      faktura_0005  CER=1.194  czas=7.5s
+tesseract  zla      faktura_0006  CER=0.859  czas=5.2s
+tesseract  zla      faktura_0007  CER=0.975  czas=6.8s
+tesseract  zla      faktura_0008  CER=1.276  czas=7.9s
+tesseract  zla      faktura_0009  CER=1.564  czas=8.6s
+tesseract  zla      faktura_0010  CER=1.028  czas=6.5s
+easyocr    dobra    faktura_0001  CER=0.020  czas=29.7s
+easyocr    dobra    faktura_0002  CER=0.019  czas=33.9s
+easyocr    dobra    faktura_0003  CER=0.027  czas=30.0s
+easyocr    dobra    faktura_0004  CER=0.029  czas=23.1s
+easyocr    dobra    faktura_0005  CER=0.017  czas=16.1s
+easyocr    dobra    faktura_0006  CER=0.017  czas=13.5s
+easyocr    dobra    faktura_0007  CER=0.023  czas=14.7s
+easyocr    dobra    faktura_0008  CER=0.019  czas=13.9s
+easyocr    dobra    faktura_0009  CER=0.020  czas=13.1s
+easyocr    dobra    faktura_0010  CER=0.026  czas=13.8s
+easyocr    srednia  faktura_0001  CER=0.027  czas=13.7s
+easyocr    srednia  faktura_0002  CER=0.177  czas=12.5s
+easyocr    srednia  faktura_0003  CER=0.060  czas=12.9s
+easyocr    srednia  faktura_0004  CER=0.253  czas=13.4s
+easyocr    srednia  faktura_0005  CER=0.222  czas=13.8s
+easyocr    srednia  faktura_0006  CER=0.022  czas=13.0s
+easyocr    srednia  faktura_0007  CER=0.018  czas=13.8s
+easyocr    srednia  faktura_0008  CER=0.019  czas=12.8s
+easyocr    srednia  faktura_0009  CER=0.183  czas=12.9s
+easyocr    srednia  faktura_0010  CER=0.039  czas=13.0s
+easyocr    zla      faktura_0001  CER=0.278  czas=14.0s
+easyocr    zla      faktura_0002  CER=0.283  czas=13.3s
+easyocr    zla      faktura_0003  CER=0.337  czas=13.8s
+easyocr    zla      faktura_0004  CER=0.342  czas=13.7s
+easyocr    zla      faktura_0005  CER=0.271  czas=13.7s
+easyocr    zla      faktura_0006  CER=0.140  czas=13.5s
+easyocr    zla      faktura_0007  CER=0.277  czas=14.0s
+easyocr    zla      faktura_0008  CER=0.325  czas=12.5s
+easyocr    zla      faktura_0009  CER=0.081  czas=13.0s
+easyocr    zla      faktura_0010  CER=0.493  czas=13.7s
+paddleocr  dobra    faktura_0001  CER=0.006  czas=49.4s
+paddleocr  dobra    faktura_0002  CER=0.006  czas=39.7s
+paddleocr  dobra    faktura_0003  CER=0.003  czas=43.2s
+paddleocr  dobra    faktura_0004  CER=0.005  czas=53.5s
+paddleocr  dobra    faktura_0005  CER=0.003  czas=56.5s
+paddleocr  dobra    faktura_0006  CER=0.001  czas=48.6s
+paddleocr  dobra    faktura_0007  CER=0.001  czas=52.6s
+paddleocr  dobra    faktura_0008  CER=0.003  czas=43.2s
+paddleocr  dobra    faktura_0009  CER=0.003  czas=44.4s
+paddleocr  dobra    faktura_0010  CER=0.000  czas=46.4s
+paddleocr  srednia  faktura_0001  CER=0.006  czas=49.6s
+paddleocr  srednia  faktura_0002  CER=0.044  czas=39.0s
+paddleocr  srednia  faktura_0003  CER=0.019  czas=42.5s
+paddleocr  srednia  faktura_0004  CER=0.234  czas=47.4s
+paddleocr  srednia  faktura_0005  CER=0.233  czas=58.2s
+paddleocr  srednia  faktura_0006  CER=0.001  czas=50.6s
+paddleocr  srednia  faktura_0007  CER=0.003  czas=57.2s
+paddleocr  srednia  faktura_0008  CER=0.007  czas=46.1s
+paddleocr  srednia  faktura_0009  CER=0.180  czas=47.6s
+paddleocr  srednia  faktura_0010  CER=0.004  czas=49.4s
+paddleocr  zla      faktura_0001  CER=0.303  czas=51.9s
+paddleocr  zla      faktura_0002  CER=0.181  czas=40.7s
+paddleocr  zla      faktura_0003  CER=0.045  czas=43.9s
+paddleocr  zla      faktura_0004  CER=0.255  czas=48.9s
+paddleocr  zla      faktura_0005  CER=0.211  czas=54.1s
+paddleocr  zla      faktura_0006  CER=0.033  czas=48.1s
+paddleocr  zla      faktura_0007  CER=0.134  czas=53.9s
+paddleocr  zla      faktura_0008  CER=0.245  czas=43.4s
+paddleocr  zla      faktura_0009  CER=0.008  czas=45.4s
+paddleocr  zla      faktura_0010  CER=0.294  czas=44.6s
+
+                       CER     WER    pola   czas_s
+silnik    jakosc                                  
+easyocr   dobra    0.0216  0.0882  0.8444  20.1917
+          srednia  0.1020  0.2047  0.8111  13.1824
+          zla      0.2825  0.6895  0.5222  13.5295
+paddleocr dobra    0.0033  0.0236  1.0000  47.7494
+          srednia  0.0733  0.1297  0.9222  48.7472
+          zla      0.1709  0.3218  0.8556  47.4915
+tesseract dobra    0.2047  0.2924  0.9444   0.6919
+          srednia  0.2207  0.3302  0.9222   2.1069
+          zla      1.2075  2.9561  0.0667   7.3505
+Wyniki zapisano w C:\Users\nikol\OneDrive\Pulpit\v2\projekt\badania\wyniki

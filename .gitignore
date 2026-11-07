@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# dane tworzone przez skrypty (można je odtworzyć poleceniami z README)
+dataset/wygenerowane/
+
+# baza i pliki aplikacji (zawierają dane użytkowników)
+dane_aplikacji/

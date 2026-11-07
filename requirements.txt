@@ -1,0 +1,27 @@
+# zbiór danych
+fpdf2
+Faker
+pymupdf
+opencv-python
+numpy
+
+# OCR
+pytesseract
+easyocr
+paddleocr
+paddlepaddle
+
+# NLP i badania
+scikit-learn
+pandas
+matplotlib
+rapidfuzz
+
+# aplikacja webowa
+fastapi
+uvicorn
+python-multipart
+
+# testy
+pytest
+httpx

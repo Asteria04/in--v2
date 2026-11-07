@@ -1,0 +1,10 @@
+silnik,jakosc,CER,WER,czas_s
+easyocr,dobra,0.0216,0.0882,20.1917
+easyocr,srednia,0.102,0.2047,13.1824
+easyocr,zla,0.2825,0.6895,13.5295
+paddleocr,dobra,0.0033,0.0236,47.7494
+paddleocr,srednia,0.0733,0.1297,48.7472
+paddleocr,zla,0.1709,0.3218,47.4915
+tesseract,dobra,0.2047,0.2924,0.6919
+tesseract,srednia,0.2207,0.3302,2.1069
+tesseract,zla,1.2075,2.9561,7.3505

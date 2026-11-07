@@ -1,0 +1,35 @@
+body { background: #f4f6f9; }
+
+/* strefa przeciągnij i upuść */
+.strefa-wgrywania {
+  border: 2px dashed #9aa5b1;
+  border-radius: .5rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  background: #fff;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.strefa-wgrywania.aktywna { background: #e7f1ff; border-color: #0d6efd; }
+
+/* podgląd faktury w widoku weryfikacji */
+.podglad {
+  max-height: calc(100vh - 170px);
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: .5rem;
+}
+.podglad img { width: 100%; display: block; }
+
+/* tabela pozycji: kompaktowe pola edycji */
+.tabela-pozycji input, .tabela-pozycji select { min-width: 60px; font-size: .85rem; }
+.tabela-pozycji td { vertical-align: middle; }
+.tabela-pozycji .kolumna-nazwa { min-width: 200px; }
+.tabela-pozycji .kolumna-kategoria { min-width: 170px; }
+
+/* niska pewność klasyfikacji / odczytu */
+.niska-pewnosc { background-color: #fff3cd !important; }
+
+.kafelek { text-align: center; }
+.kafelek .liczba { font-size: 1.6rem; font-weight: 600; }

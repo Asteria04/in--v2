@@ -1,0 +1,76 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Aplikacja (http://localhost:8000)",
+            "type": "debugpy",
+            "python": "C:/Users/nikol/AppData/Local/Programs/Python/Python311/python.exe",
+            "request": "launch",
+            "module": "uvicorn",
+            "args": ["backend.main:app", "--port", "8000"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "env": {"PYTHONIOENCODING": "utf-8"}
+        },
+        {
+            "name": "Testy (pytest)",
+            "type": "debugpy",
+            "python": "C:/Users/nikol/AppData/Local/Programs/Python/Python311/python.exe",
+            "request": "launch",
+            "module": "pytest",
+            "args": ["testy", "-v"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "1. Generuj faktury (50)",
+            "type": "debugpy",
+            "python": "C:/Users/nikol/AppData/Local/Programs/Python/Python311/python.exe",
+            "request": "launch",
+            "module": "dataset.generuj_faktury",
+            "args": ["50"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "2. Degradacja obrazów",
+            "type": "debugpy",
+            "python": "C:/Users/nikol/AppData/Local/Programs/Python/Python311/python.exe",
+            "request": "launch",
+            "module": "dataset.degradacja",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "3. Porównanie NLP",
+            "type": "debugpy",
+            "python": "C:/Users/nikol/AppData/Local/Programs/Python/Python311/python.exe",
+            "request": "launch",
+            "module": "badania.porownanie_nlp",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "4. Porównanie OCR (3 silniki, 10 faktur, ~1 h)",
+            "type": "debugpy",
+            "python": "C:/Users/nikol/AppData/Local/Programs/Python/Python311/python.exe",
+            "request": "launch",
+            "module": "badania.porownanie_ocr",
+            "args": ["--limit", "10", "--silniki", "tesseract", "easyocr", "paddleocr"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "env": {"PYTHONIOENCODING": "utf-8"}
+        },
+        {
+            "name": "4a. Porównanie OCR (tylko Tesseract, szybkie)",
+            "type": "debugpy",
+            "python": "C:/Users/nikol/AppData/Local/Programs/Python/Python311/python.exe",
+            "request": "launch",
+            "module": "badania.porownanie_ocr",
+            "args": ["--limit", "10", "--silniki", "tesseract"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "env": {"PYTHONIOENCODING": "utf-8"}
+        }
+    ]
+}
