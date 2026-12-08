@@ -1,0 +1,164 @@
+/* ===== Różowy motyw ===== */
+:root {
+  --roz-50:  #fff0f6;
+  --roz-100: #ffdeeb;
+  --roz-200: #fcc2d7;
+  --roz-300: #faa2c1;
+  --roz-400: #f783ac;
+  --roz-500: #f06595;
+  --roz-600: #e64980;
+  --roz-700: #d6336c;
+  --roz-800: #c2255c;
+
+  /* nadpisanie kolorów Bootstrapa */
+  --bs-primary: var(--roz-600);
+  --bs-primary-rgb: 230, 73, 128;
+  --bs-link-color: var(--roz-700);
+  --bs-link-color-rgb: 214, 51, 108;
+  --bs-link-hover-color: var(--roz-800);
+  --bs-link-hover-color-rgb: 194, 37, 92;
+  --bs-body-font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-color: #4a3a42;
+  --bs-border-radius: .6rem;
+  --bs-focus-ring-color: rgba(230, 73, 128, .25);
+}
+
+body {
+  background: #fff;
+  min-height: 100vh;
+}
+
+/* przyciski */
+.btn { font-weight: 600; }
+.btn-primary {
+  --bs-btn-bg: var(--roz-600);
+  --bs-btn-border-color: var(--roz-600);
+  --bs-btn-hover-bg: var(--roz-700);
+  --bs-btn-hover-border-color: var(--roz-700);
+  --bs-btn-active-bg: var(--roz-800);
+  --bs-btn-active-border-color: var(--roz-800);
+  --bs-btn-disabled-bg: var(--roz-300);
+  --bs-btn-disabled-border-color: var(--roz-300);
+  --bs-btn-focus-shadow-rgb: 230, 73, 128;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--roz-700);
+  --bs-btn-border-color: var(--roz-400);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--roz-600);
+  --bs-btn-hover-border-color: var(--roz-600);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--roz-700);
+  --bs-btn-active-border-color: var(--roz-700);
+  --bs-btn-focus-shadow-rgb: 230, 73, 128;
+}
+.btn-outline-dark {
+  --bs-btn-color: var(--roz-800);
+  --bs-btn-border-color: var(--roz-300);
+  --bs-btn-hover-bg: var(--roz-100);
+  --bs-btn-hover-color: var(--roz-800);
+  --bs-btn-hover-border-color: var(--roz-400);
+  --bs-btn-active-bg: var(--roz-200);
+  --bs-btn-active-color: var(--roz-800);
+}
+
+/* pola formularzy */
+.form-control:focus, .form-select:focus {
+  border-color: var(--roz-300);
+  box-shadow: 0 0 0 .25rem rgba(230, 73, 128, .18);
+}
+
+/* zakładki (logowanie / rejestracja) */
+.nav-tabs { border-bottom-color: var(--roz-100); }
+.nav-tabs .nav-link { color: #9a8790; font-weight: 600; }
+.nav-tabs .nav-link:hover { border-color: transparent; color: var(--roz-600); }
+.nav-tabs .nav-link.active { color: var(--roz-700); border-color: var(--roz-100) var(--roz-100) #fff; }
+
+/* pasek nawigacji */
+.navbar-rozowa {
+  background: var(--roz-700);
+  box-shadow: 0 4px 20px rgba(214, 51, 108, .25);
+}
+.navbar-rozowa .navbar-brand { font-weight: 800; letter-spacing: .3px; display: flex; align-items: center; gap: .5rem; }
+.navbar-rozowa .nav-link { font-weight: 600; color: rgba(255, 255, 255, .8); border-radius: 2rem; padding: .35rem .9rem !important; }
+.navbar-rozowa .nav-link:hover { color: #fff; }
+.navbar-rozowa .nav-link.active { color: var(--roz-700) !important; background: #fff; }
+
+/* karty */
+.card {
+  border: 1px solid var(--roz-100);
+  border-radius: 1rem;
+  box-shadow: 0 6px 24px rgba(214, 51, 108, .07);
+}
+.card-header {
+  background: var(--roz-50);
+  border-bottom: 1px solid var(--roz-100);
+  color: var(--roz-800);
+  font-weight: 700;
+  border-radius: 1rem 1rem 0 0 !important;
+}
+
+/* tabele */
+.table > thead th { color: var(--roz-800); font-weight: 700; border-bottom-color: var(--roz-200); }
+.table-hover > tbody > tr:hover > * { --bs-table-bg-state: var(--roz-50); }
+
+/* logo */
+.logo-znak {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; border-radius: .6rem;
+  background: #fff; color: var(--roz-600);
+}
+.logo-duze { width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: var(--roz-700); color: #fff; box-shadow: 0 8px 24px rgba(214, 51, 108, .3); }
+.tytul { color: var(--roz-700); font-weight: 800; }
+
+/* ekran logowania */
+.ekran-logowania {
+  min-height: 100vh;
+  background: var(--roz-50);
+}
+
+/* strefa przeciągnij i upuść */
+.strefa-wgrywania {
+  border: 2px dashed var(--roz-300);
+  border-radius: 1rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  background: #fff7fa;
+  color: var(--roz-800);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.strefa-wgrywania:hover { background: var(--roz-50); border-color: var(--roz-500); }
+.strefa-wgrywania.aktywna { background: var(--roz-100); border-color: var(--roz-600); transform: scale(1.01); }
+
+/* kafelki ze statystykami */
+.kafelek { text-align: center; transition: transform .15s; }
+.kafelek:hover { transform: translateY(-2px); }
+.kafelek .liczba { font-size: 1.8rem; font-weight: 800; }
+
+/* podgląd faktury w widoku weryfikacji */
+.podglad {
+  max-height: calc(100vh - 170px);
+  overflow: auto;
+  background: #fff;
+  border: 1px solid var(--roz-100);
+  border-radius: 1rem;
+  box-shadow: 0 6px 24px rgba(214, 51, 108, .07);
+}
+.podglad img { width: 100%; display: block; }
+
+/* tabela pozycji: kompaktowe pola edycji */
+.tabela-pozycji input, .tabela-pozycji select { min-width: 60px; font-size: .85rem; }
+.tabela-pozycji td { vertical-align: middle; }
+.tabela-pozycji .kolumna-nazwa { min-width: 200px; }
+.tabela-pozycji .kolumna-kategoria { min-width: 170px; }
+
+/* niska pewność klasyfikacji / odczytu */
+.niska-pewnosc { background-color: #fff3cd !important; }
+
+/* „w trakcie” fioletowe zamiast turkusowego - pasuje do różu */
+.text-info { color: #ae3ec9 !important; }
+.bg-info { background-color: #cc5de8 !important; color: #fff !important; }
+
+/* plakietki statusów - zaokrąglone */
+.badge { border-radius: 2rem; padding: .4em .8em; font-weight: 700; }

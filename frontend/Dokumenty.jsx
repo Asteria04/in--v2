@@ -76,7 +76,7 @@ function Dokumenty({ onOtworz }) {
   }, [wToku]);
 
   async function usun(d) {
-    if (!confirm(`Usunąć dokument „${d.nazwa}”?`)) return;
+    if (!confirm(`Usunąć dokument „${d.filename}”?`)) return;
     try {
       await api(`/dokumenty/${d.id}`, { metoda: "DELETE" });
       wczytaj();
@@ -88,14 +88,14 @@ function Dokumenty({ onOtworz }) {
   const fraza = szukaj.trim().toLowerCase();
   const widoczne = dokumenty.filter((d) =>
     (!filtrStatus || d.status === filtrStatus) &&
-    (!fraza || [d.nazwa, d.numer, d.sprzedawca, d.nip_sprzedawcy].some((p) => (p || "").toLowerCase().includes(fraza))));
+    (!fraza || [d.filename, d.invoice_number, d.seller_nip].some((p) => (p || "").toLowerCase().includes(fraza))));
 
   const liczba = (s) => dokumenty.filter((d) => d.status === s).length;
 
   return (
     <>
       <Row className="g-3 mb-4">
-        {[["Wszystkie", dokumenty.length, "dark"],
+        {[["Wszystkie", dokumenty.length, "primary"],
           ["W trakcie", liczba("PENDING") + liczba("PROCESSING"), "info"],
           ["Do weryfikacji", liczba("DONE"), "warning"],
           ["Zatwierdzone", liczba("APPROVED"), "success"],
@@ -119,7 +119,7 @@ function Dokumenty({ onOtworz }) {
         <Card.Body>
           <Row className="g-2 mb-3">
             <Col md={8}>
-              <Form.Control placeholder="Szukaj: nazwa pliku, numer faktury, sprzedawca, NIP"
+              <Form.Control placeholder="Szukaj: nazwa pliku, numer faktury, NIP sprzedawcy"
                             value={szukaj} onChange={(e) => setSzukaj(e.target.value)} />
             </Col>
             <Col md={4}>
@@ -133,7 +133,7 @@ function Dokumenty({ onOtworz }) {
           <Table hover responsive className="mb-0 align-middle">
             <thead>
               <tr>
-                <th>Plik</th><th>Numer</th><th>Sprzedawca</th><th className="text-end">Brutto</th>
+                <th>Plik</th><th>Numer</th><th>NIP sprzedawcy</th><th className="text-end">Brutto</th>
                 <th>Wgrano</th><th>Status</th><th></th>
               </tr>
             </thead>
@@ -145,17 +145,17 @@ function Dokumenty({ onOtworz }) {
               )}
               {widoczne.map((d) => (
                 <tr key={d.id}>
-                  <td>{d.nazwa}</td>
-                  <td>{d.numer || "—"}</td>
-                  <td>{d.sprzedawca || "—"}</td>
-                  <td className="text-end">{zl(d.suma_brutto)}</td>
-                  <td className="small">{data(d.data_przeslania)}</td>
+                  <td>{d.filename}</td>
+                  <td>{d.invoice_number || "—"}</td>
+                  <td>{d.seller_nip || "—"}</td>
+                  <td className="text-end">{zl(d.gross_total)}</td>
+                  <td className="small">{data(d.uploaded_at)}</td>
                   <td>
                     <Badge bg={STATUSY[d.status].kolor} text={d.status === "DONE" ? "dark" : undefined}>
                       {d.status === "PROCESSING" && <Spinner size="sm" className="me-1" style={{ width: 10, height: 10 }} />}
                       {STATUSY[d.status].tekst}
                     </Badge>
-                    {d.status === "FAILED" && <div className="small text-danger">{d.blad}</div>}
+                    {d.status === "FAILED" && <div className="small text-danger">{d.error_message}</div>}
                   </td>
                   <td className="text-end text-nowrap">
                     <Button size="sm" variant="outline-primary" className="me-1" onClick={() => onOtworz(d.id)}>

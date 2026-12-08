@@ -62,25 +62,47 @@ def main():
                 tekst = normalizuj(" ".join(l["tekst"] for l in linie))
                 wiersze.append({"silnik": silnik, "jakosc": poziom, "plik": plik.stem,
                                 "CER": cer(wzorzec, tekst), "WER": wer(wzorzec, tekst), "czas_s": czas})
-                print(f"{silnik:10} {poziom:8} {plik.stem}  CER={wiersze[-1]['CER']:.3f}  czas={czas:.1f}s")
+                print(f"{silnik:10} {poziom:8} {plik.stem}  CER={wiersze[-1]['CER']:.3f}  czas={czas:.1f}s",
+                      flush=True)
+            # zapis częściowych wyników po każdym poziomie jakości (badanie trwa kilka godzin)
+            pd.DataFrame(wiersze).to_csv(WYNIKI / "ocr_szczegoly.csv", index=False)
 
     df = pd.DataFrame(wiersze)
     df.to_csv(WYNIKI / "ocr_szczegoly.csv", index=False)
-    podsumowanie = df.groupby(["silnik", "jakosc"])[["CER", "WER", "czas_s"]].mean().round(4)
-    podsumowanie = podsumowanie.reindex(POZIOMY, level="jakosc")
+    podsumowanie = podsumuj(df)
     podsumowanie.to_csv(WYNIKI / "ocr_podsumowanie.csv")
-    print("\n", podsumowanie)
+    print("\n", podsumowanie.to_string())
+    rysuj_wykres(podsumowanie)
+    print(f"Wyniki zapisano w {WYNIKI}")
 
-    # wykres: CER i WER dla każdego silnika i poziomu jakości
+
+def podsumuj(df):
+    """Dla każdego silnika i jakości: średnia, odchylenie standardowe, mediana i połowa
+    szerokości 95% przedziału ufności średniej (1,96 * odchylenie / pierwiastek z n)."""
+    grupy = df.groupby(["silnik", "jakosc"])
+    wynik = pd.DataFrame({"n": grupy.size()})
+    for miara in ("CER", "WER", "czas_s"):
+        wynik[miara] = grupy[miara].mean()
+        wynik[f"{miara}_std"] = grupy[miara].std()
+        wynik[f"{miara}_mediana"] = grupy[miara].median()
+        wynik[f"{miara}_ci95"] = 1.96 * wynik[f"{miara}_std"] / wynik["n"] ** 0.5
+    return wynik.reindex(POZIOMY, level="jakosc").round(4)
+
+
+def rysuj_wykres(podsumowanie):
+    """Wykres średnich CER i WER dla każdego silnika i jakości."""
+    nazwy = {"dobra": "bez degradacji", "srednia": "umiarkowana degradacja", "zla": "silna degradacja"}
+    silniki = {"tesseract": "Tesseract", "easyocr": "EasyOCR", "paddleocr": "PaddleOCR"}
     fig, osie = plt.subplots(1, 2, figsize=(11, 4))
-    for os_, miara, tytul in ((osie[0], "CER", "CER (mniej = lepiej)"),
-                              (osie[1], "WER", "WER (mniej = lepiej)")):
-        podsumowanie[miara].unstack("silnik").reindex(POZIOMY).plot.bar(ax=os_, rot=0)
-        os_.set_title(tytul)
+    for os_, miara, litera in ((osie[0], "CER", "a"), (osie[1], "WER", "b")):
+        dane = podsumowanie[miara].unstack("silnik").reindex(POZIOMY).rename(index=nazwy, columns=silniki)
+        dane.plot.bar(ax=os_, rot=0)
         os_.set_xlabel("jakość obrazu")
+        os_.set_ylabel(miara)
+        os_.set_title(f"({litera}) {miara}")
+        os_.legend(title="silnik")
     plt.tight_layout()
     plt.savefig(WYNIKI / "ocr_wykres.png", dpi=150)
-    print(f"Wyniki zapisano w {WYNIKI}")
 
 
 if __name__ == "__main__":

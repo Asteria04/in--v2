@@ -12,7 +12,7 @@ function App() {
     api("/ja").then((u) => setEmail(u.email)).catch(() => {}).finally(() => setSprawdzono(true));
   }, []);
 
-  // api.js wysyła to zdarzenie po odpowiedzi 401 (sesja wygasła)
+  // api.js wysyła to zdarzenie po odpowiedzi 401 (sesja wygasła po 30 min od zalogowania)
   useEffect(() => {
     const wygasla = () => { setEmail(null); setKomunikat("Sesja wygasła – zaloguj się ponownie."); };
     window.addEventListener("sesja-wygasla", wygasla);
@@ -29,14 +29,15 @@ function App() {
 
   if (!sprawdzono) return null;
   if (!email) {
-    return <Logowanie komunikat={komunikat} onZalogowano={(e) => { setEmail(e); setKomunikat(null); }} />;
+    return <Logowanie komunikat={komunikat}
+                      onZalogowano={(e, token) => { ustawToken(token); setEmail(e); setKomunikat(null); }} />;
   }
 
   return (
     <>
-      <Navbar bg="dark" variant="dark" expand="sm" className="mb-4">
+      <Navbar variant="dark" expand="sm" className="navbar-rozowa mb-4">
         <Container fluid>
-          <Navbar.Brand href="#" onClick={() => setWidok({ nazwa: "dokumenty" })}>Faktury OCR</Navbar.Brand>
+          <Navbar.Brand href="#" onClick={() => setWidok({ nazwa: "dokumenty" })}><Logo /> Faktury OCR</Navbar.Brand>
           <Navbar.Toggle />
           <Navbar.Collapse>
             <Nav className="me-auto" activeKey={widok.nazwa === "weryfikacja" ? "dokumenty" : widok.nazwa}>

@@ -1,6 +1,6 @@
 """Testy ekstrakcji pól faktury z tekstu."""
 from backend.ocr.ekstrakcja import liczba, wyodrebnij
-from testy.conftest import FAKTURY, wzorzec
+from conftest import FAKTURY, wzorzec
 
 
 def linie(teksty):

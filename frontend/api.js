@@ -22,6 +22,7 @@ function ustawToken(token) {
 }
 
 // Jedno miejsce do wysyłania żądań: dokleja token, zamienia błędy na wyjątki z polskim opisem.
+// Przy błędzie walidacji (422) wyjątek ma też pole `pola`: { nazwa_pola: komunikat }.
 async function api(sciezka, { metoda = "GET", dane, blob = false } = {}) {
   const naglowki = {};
   const token = pobierzToken();
@@ -39,9 +40,11 @@ async function api(sciezka, { metoda = "GET", dane, blob = false } = {}) {
     window.dispatchEvent(new Event("sesja-wygasla"));   // App pokaże ekran logowania
   }
   if (!odp.ok) {
-    let opis = `Błąd ${odp.status}`;
-    try { const j = await odp.json(); if (j.detail) opis = j.detail; } catch {}
-    throw new Error(opis);
+    let j = {};
+    try { j = await odp.json(); } catch {}
+    const blad = new Error(typeof j.detail === "string" ? j.detail : `Błąd ${odp.status}`);
+    blad.pola = j.pola || {};
+    throw blad;
   }
   if (blob) return odp.blob();
   return (odp.headers.get("content-type") || "").includes("json") ? odp.json() : null;

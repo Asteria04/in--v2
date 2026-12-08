@@ -2,7 +2,9 @@
 
 Wybór silnika i klasyfikatora wynika z badań porównawczych (badania/wyniki/):
   PaddleOCR   - najniższy CER na wszystkich poziomach jakości obrazu,
-  Naive Bayes - najwyższe F1 na nowych produktach, także z błędami OCR.
+  Naive Bayes - F1 0,864 na pozycjach 10 000 faktur (regresja logistyczna 0,891), ale tylko
+                przy nim próg pewności działa w praktyce: wyróżnia 13% pozycji i wyłapuje 56% błędów
+                (regresja logistyczna wyróżnia 36% pozycji, SVM wszystkie).
 
 Zmiana silnika lub klasyfikatora to zmiana jednej linijki poniżej.
 Dostępne wartości:
@@ -23,7 +25,7 @@ DOZWOLONE_ROZSZERZENIA = {".pdf", ".jpg", ".jpeg", ".png"}
 MAX_ROZMIAR_MB = 10
 MAX_STRON = 5
 
-CZAS_SESJI_MIN = 60     # po tylu minutach bez aktywności trzeba zalogować się ponownie
-# Kategoria z mniejszą pewnością jest wyróżniona w interfejsie. Dla Naive Bayes na nowych
-# produktach próg 0,8 wyróżnia 72% błędnych kategorii i tylko 14% poprawnych.
+CZAS_SESJI_MIN = 30     # sesja wygasa po tylu minutach od zalogowania (WF-04)
+# Kategoria lub odczyt OCR z pewnością niższą niż próg są wyróżnione w interfejsie (WF-15).
+# Dla Naive Bayes na pozycjach 10 000 faktur próg 0,8 wyróżnia 56% błędnych kategorii i tylko 6% poprawnych.
 PROG_PEWNOSCI = 0.8

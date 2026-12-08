@@ -4,7 +4,7 @@ Dla każdej faktury powstają dwa pliki:
   wygenerowane/pdf/faktura_XXXX.pdf   - dokument do OCR,
   wygenerowane/json/faktura_XXXX.json - prawdziwe dane (ground truth) do badań.
 
-Uruchomienie (z folderu projekt):  python -m dataset.generuj_faktury 50
+Uruchomienie (z folderu projekt):  python -m dataset.generuj_faktury 30
 """
 import json
 import random
@@ -133,7 +133,7 @@ def rysuj_pdf(f, sciezka, uklad):
     return linie
 
 
-def main(liczba=50):
+def main(liczba=30):
     (FOLDER / "pdf").mkdir(parents=True, exist_ok=True)
     (FOLDER / "json").mkdir(parents=True, exist_ok=True)
     for i in range(1, liczba + 1):
@@ -150,4 +150,4 @@ def main(liczba=50):
 if __name__ == "__main__":
     random.seed(42)
     Faker.seed(42)
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 50)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 30)

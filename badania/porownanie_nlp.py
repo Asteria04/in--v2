@@ -1,77 +1,110 @@
-"""Badanie porównawcze metod klasyfikacji pozycji faktur.
+"""Badanie porównawcze metod klasyfikacji pozycji faktur - 5-krotna walidacja krzyżowa.
 
-Podział danych: 30% produktów każdej kategorii w ogóle nie trafia do treningu,
-więc model jest testowany na nazwach, których nigdy nie widział.
-Test wykonywany w dwóch wersjach: na czystych nazwach i z symulowanymi błędami OCR.
+Zbiór: 1000 produktów (100 w każdej z 10 kategorii), każdy w 11 wariantach nazwy
+(sama nazwa i nazwa z każdym z 10 dodatków, np. marką) - razem 11 000 nazw.
+
+Podział: StratifiedGroupKFold. Grupą jest produkt, więc wszystkie warianty jednego
+produktu trafiają zawsze do tej samej części. Model uczy się na 800 produktach
+(8800 nazw) i jest testowany na pozostałych 200 produktach (2200 nazw), których
+nie widział podczas uczenia. Każda kategoria ma w każdej części tyle samo produktów
+(80 uczących, 20 testowych). Każda metoda jest uczona i testowana 5 razy; wynik to
+średnia i odchylenie standardowe, a każda nazwa jest testowana dokładnie raz.
+
+Test w dwóch wariantach:
+  wszystkie_nazwy - wszystkie 11 wariantów nazwy produktów testowych (2200 nazw),
+  same_produkty   - tylko nazwy bez dodatku (np. "Benzyna Pb95" bez "Orlen"; 200 nazw).
+                    Dodatki powtarzają się w obrębie kategorii, więc ten wariant pokazuje,
+                    jak model radzi sobie z samą nazwą nowego produktu.
 Miary: accuracy, precision, recall, F1 (uśrednione makro po kategoriach).
+
+Wyniki (badania/wyniki/):
+  nlp_wyniki.csv            - średnia i odchylenie miar dla każdej metody i wariantu testu
+  nlp_wyniki_czesci.csv     - miary w każdej z 5 części
+  nlp_wyniki_kategorie.csv  - precision, recall i F1 każdej kategorii (wariant wszystkie_nazwy)
+  nlp_macierz_pomylek.png   - macierz pomyłek metody z config.METODA_NLP (wariant wszystkie_nazwy)
 
 Uruchomienie (z folderu projekt):  python -m badania.porownanie_nlp
 """
-import random
 from pathlib import Path
 
-import pandas as pd
-from sklearn.metrics import accuracy_score, classification_report, precision_recall_fscore_support
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import pandas as pd  # noqa: E402
+from sklearn.metrics import (ConfusionMatrixDisplay, accuracy_score,  # noqa: E402
+                             precision_recall_fscore_support)
+from sklearn.model_selection import StratifiedGroupKFold  # noqa: E402
 
-from dataset.produkty import KATEGORIE
-from backend.nlp.klasyfikator import METODY, Klasyfikator
+from backend.config import METODA_NLP  # noqa: E402
+from backend.nlp.klasyfikator import METODY, Klasyfikator  # noqa: E402
+from dataset.produkty import KATEGORIE, LISTA_KATEGORII  # noqa: E402
 
 WYNIKI = Path(__file__).parent / "wyniki"
-
-# typowe pomyłki OCR: litera -> podobny znak
-POMYLKI = {"l": "I", "I": "l", "o": "0", "O": "0", "a": "e", "e": "c", "rn": "m", "m": "rn",
-           "ł": "l", "ą": "a", "ę": "e", "ó": "o", "ś": "s", "ż": "z", "ć": "c", "5": "S", "1": "l"}
+LICZBA_CZESCI = 5
+MIARY = ["accuracy", "precision", "recall", "F1"]
 
 
-def zaszum(tekst, prawdopodobienstwo=0.15):
-    """Każdą możliwą pomyłkę OCR stosuje z zadanym prawdopodobieństwem."""
-    for zrodlo, cel in POMYLKI.items():
-        if zrodlo in tekst and random.random() < prawdopodobienstwo * 3:
-            tekst = tekst.replace(zrodlo, cel, 1)
-    return tekst
-
-
-def warianty(produkt, opis):
-    return [produkt] + [f"{produkt} {d}" for d in opis["dodatki"]]
-
-
-def podzial():
-    """70% produktów każdej kategorii (z wariantami) do treningu, 30% do testu."""
-    X_tr, y_tr, X_te, y_te = [], [], [], []
+def zbior_danych():
+    """Zwraca (nazwy, kategorie, grupy); grupa = numer produktu."""
+    X, y, grupy = [], [], []
     for kategoria, opis in KATEGORIE.items():
-        produkty = opis["produkty"][:]
-        random.Random(0).shuffle(produkty)
-        granica = int(len(produkty) * 0.7)
-        for i, produkt in enumerate(produkty):
-            X, y = (X_tr, y_tr) if i < granica else (X_te, y_te)
-            for nazwa in warianty(produkt, opis):
+        for produkt in opis["produkty"]:
+            for nazwa in [produkt] + [f"{produkt} {d}" for d in opis["dodatki"]]:
                 X.append(nazwa)
                 y.append(kategoria)
-    return X_tr, y_tr, X_te, y_te
+                grupy.append(len(set(grupy)) if nazwa == produkt else grupy[-1])
+    return X, y, grupy
 
 
 def main():
-    random.seed(0)
     WYNIKI.mkdir(exist_ok=True)
-    X_tr, y_tr, X_te, y_te = podzial()
-    testy = {"czysty": X_te, "z_bledami_ocr": [zaszum(t) for t in X_te]}
+    X, y, grupy = zbior_danych()
+    podzial = StratifiedGroupKFold(n_splits=LICZBA_CZESCI, shuffle=True, random_state=0)
+    czesci = list(podzial.split(X, y, grupy))
+    produkty = {p for opis in KATEGORIE.values() for p in opis["produkty"]}
+    print(f"{len(X)} nazw, {len(set(grupy))} produktów, {LICZBA_CZESCI} części")
 
-    wiersze = []
+    wiersze, kategorie = [], []
     for metoda in METODY:
-        k = Klasyfikator(metoda).trenuj(X_tr, y_tr)
-        for wariant, X in testy.items():
-            pred = [kat for kat, _ in k.przewiduj_wiele(X)]
-            p, r, f1, _ = precision_recall_fscore_support(y_te, pred, average="macro", zero_division=0)
-            wiersze.append({"test": wariant, "metoda": metoda, "accuracy": accuracy_score(y_te, pred),
-                            "precision": p, "recall": r, "F1": f1})
-            if (wariant, metoda) == ("z_bledami_ocr", "svm"):
-                raport = classification_report(y_te, pred, zero_division=0)
+        przewidziane = [None] * len(X)  # przewidywanie dla każdej nazwy, gdy była w części testowej
+        for nr, (uczace, testowe) in enumerate(czesci, start=1):
+            k = Klasyfikator(metoda).trenuj([X[i] for i in uczace], [y[i] for i in uczace])
+            warianty = {"wszystkie_nazwy": list(testowe),
+                        "same_produkty": [i for i in testowe if X[i] in produkty]}
+            for test, indeksy in warianty.items():
+                prawdziwe = [y[i] for i in indeksy]
+                pred = [kat for kat, _ in k.przewiduj_wiele([X[i] for i in indeksy])]
+                if test == "wszystkie_nazwy":
+                    for i, kat in zip(indeksy, pred):
+                        przewidziane[i] = kat
+                p, r, f1, _ = precision_recall_fscore_support(prawdziwe, pred, average="macro", zero_division=0)
+                wiersze.append({"test": test, "metoda": metoda, "czesc": nr, "liczba_uczacych": len(uczace),
+                                "liczba_testowych": len(indeksy), "accuracy": accuracy_score(prawdziwe, pred),
+                                "precision": p, "recall": r, "F1": f1})
+                print(f"{test:16} {metoda:22} część {nr}: F1 = {f1:.4f}")
 
-    df = pd.DataFrame(wiersze).round(4)
-    df.to_csv(WYNIKI / "nlp_wyniki.csv", index=False)
-    print(df.to_string(index=False))
-    print("\nRaport SVM (z błędami OCR):\n", raport)
-    (WYNIKI / "nlp_raport_svm.txt").write_text(raport, encoding="utf-8")
+        p, r, f1, n = precision_recall_fscore_support(y, przewidziane, labels=LISTA_KATEGORII, zero_division=0)
+        kategorie += [{"metoda": metoda, "kategoria": kat, "precision": p[i], "recall": r[i], "F1": f1[i],
+                       "nazw": n[i]} for i, kat in enumerate(LISTA_KATEGORII)]
+        if metoda == METODA_NLP:
+            fig, ax = plt.subplots(figsize=(9, 8))
+            ConfusionMatrixDisplay.from_predictions(y, przewidziane, labels=LISTA_KATEGORII, normalize="true",
+                                                    values_format=".2f", cmap="Blues", ax=ax, colorbar=False,
+                                                    xticks_rotation=45)
+            ax.set_xlabel("kategoria przewidziana")
+            ax.set_ylabel("kategoria prawdziwa")
+            plt.setp(ax.get_xticklabels(), ha="right")
+            plt.tight_layout()
+            plt.savefig(WYNIKI / "nlp_macierz_pomylek.png", dpi=150)
+            plt.close(fig)
+
+    foldy = pd.DataFrame(wiersze)
+    foldy.round(4).to_csv(WYNIKI / "nlp_wyniki_czesci.csv", index=False)
+    podsumowanie = foldy.groupby(["test", "metoda"], sort=False)[MIARY].agg(["mean", "std"]).round(4)
+    podsumowanie.columns = [f"{miara}_{stat}" for miara, stat in podsumowanie.columns]
+    podsumowanie.to_csv(WYNIKI / "nlp_wyniki.csv")
+    pd.DataFrame(kategorie).round(4).to_csv(WYNIKI / "nlp_wyniki_kategorie.csv", index=False)
+    print("\n", podsumowanie.to_string())
 
 
 if __name__ == "__main__":

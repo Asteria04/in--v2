@@ -1,7 +1,0 @@
-test,metoda,accuracy,precision,recall,F1
-czysty,naive_bayes,0.8364,0.8458,0.8364,0.8338
-z_bledami_ocr,naive_bayes,0.7964,0.7972,0.7964,0.7922
-czysty,regresja_logistyczna,0.8145,0.8265,0.8145,0.8083
-z_bledami_ocr,regresja_logistyczna,0.7691,0.7738,0.7691,0.7629
-czysty,svm,0.8036,0.8151,0.8036,0.7993
-z_bledami_ocr,svm,0.76,0.765,0.76,0.7542

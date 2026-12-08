@@ -1,13 +1,8 @@
 """Klasyfikacja pozycji faktury do kategorii produktowych (scikit-learn).
 
 Tekst -> TF-IDF na n-gramach znakowych -> model (Naive Bayes / regresja logistyczna / SVM).
-N-gramy znakowe (fragmenty 2-4 liter) dobrze znoszą literówki z OCR,
-np. "Tankonanie Pb9S" nadal ma wiele wspólnych fragmentów z "Tankowanie Pb95".
+N-gramy znakowe (fragmenty 2-4 liter) pozwalają wychwycić końcówki słów, odmiany, literówki i skróty.
 
-Przykład:
-    k = Klasyfikator()          # metoda z backend/config.py (Naive Bayes)
-    k.trenuj(nazwy, kategorie)
-    k.przewiduj("Papier ksero A4")  # -> ("Artykuły biurowe", 0.93)
 """
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer

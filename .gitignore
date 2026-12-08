@@ -1,11 +1,27 @@
 __pycache__/
-*.pyc
-.venv/
-venv/
 .pytest_cache/
+*.pyc
+*.log
 
-# dane tworzone przez skrypty (można je odtworzyć poleceniami z README)
+# wygenerowane faktury (PDF, JSON, obrazy ~1,3 GB) - odtworzysz je poleceniami:
+#   py -3.11 -m dataset.generuj_faktury 100
+#   py -3.11 -m dataset.degradacja
 dataset/wygenerowane/
+
+# wyniki testów i badań
+tests/wyniki/
+badania/wyniki/
 
 # baza i pliki aplikacji (zawierają dane użytkowników)
 dane_aplikacji/
+
+# klucz prywatny certyfikatu TLS
+certyfikat/klucz.pem
+
+# pliki systemu Windows
+Thumbs.db
+desktop.ini
+
+# środowisko wirtualne Pythona
+venv/
+.venv/

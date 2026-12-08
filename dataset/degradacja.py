@@ -5,7 +5,7 @@ Symuluje skany o różnej jakości. Dla każdej faktury powstają 3 obrazy:
   wygenerowane/obrazy/srednia/ - lekki obrót, szum, rozmycie, kompresja JPEG,
   wygenerowane/obrazy/zla/     - mocny obrót, perspektywa, szum, cień, niska rozdzielczość.
 
-Uruchomienie (z folderu projekt):  python -m dataset.degradacja
+Uruchomienie:  python -m dataset.degradacja
 """
 import random
 from pathlib import Path

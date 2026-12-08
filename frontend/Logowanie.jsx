@@ -1,5 +1,19 @@
 // Ekran logowania i rejestracji (dwie zakładki, ten sam formularz).
 
+// Ikonka paragonu - logo aplikacji (na pasku nawigacji i na ekranie logowania)
+function Logo({ duze }) {
+  const rozmiar = duze ? 28 : 18;
+  return (
+    <span className={"logo-znak" + (duze ? " logo-duze" : "")}>
+      <svg width={rozmiar} height={rozmiar} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z" />
+        <path d="M9 8h6M9 12h6M9 16h4" />
+      </svg>
+    </span>
+  );
+}
+
 function Logowanie({ onZalogowano, komunikat }) {
   const [tryb, setTryb] = useState("logowanie");
   const [email, setEmail] = useState("");
@@ -18,8 +32,7 @@ function Logowanie({ onZalogowano, komunikat }) {
         await api("/rejestracja", { metoda: "POST", dane: { email, haslo } });
       }
       const odp = await api("/logowanie", { metoda: "POST", dane: { email, haslo } });
-      ustawToken(odp.token);
-      onZalogowano(odp.email);
+      onZalogowano(odp.email, odp.token);   // App zapamiętuje użytkownika i token
     } catch (err) {
       setBlad(err.message);
     } finally {
@@ -28,8 +41,10 @@ function Logowanie({ onZalogowano, komunikat }) {
   }
 
   return (
+    <div className="ekran-logowania">
     <Container className="py-5" style={{ maxWidth: 420 }}>
-      <h1 className="h3 text-center mb-1">Faktury OCR</h1>
+      <div className="text-center mb-3"><Logo duze /></div>
+      <h1 className="h2 text-center mb-1 tytul">Faktury OCR</h1>
       <p className="text-center text-muted mb-4">Automatyczny odczyt i klasyfikacja faktur</p>
       <Card>
         <Card.Body>
@@ -58,5 +73,6 @@ function Logowanie({ onZalogowano, komunikat }) {
         </Card.Body>
       </Card>
     </Container>
+    </div>
   );
 }
